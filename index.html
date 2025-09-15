@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Softcrayons Tech Solution</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome (CDN) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- AOS (Animation on Scroll) -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <!-- CSS -->
+  <style>
+    html { scroll-behavior: smooth; }
+    :root {
+      --primary: #00c6ff;
+      --secondary: #0072ff;
+      --bg-dark: linear-gradient(135deg, #0f0f1a, #1a1a2e);
+      --bg-light: #f5f5f5;
+      --text-dark: #fff;
+      --text-light: #111;
+      --card-bg-dark: #1e1e2f;
+      --card-bg-light: #ffffff;
+    }
+
+    * {margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif;}
+    body {background: var(--bg-dark); color: var(--text-dark); transition:all 0.3s;}
+
+    /* Light Mode */
+    body.light {background: var(--bg-light); color: var(--text-light);}
+    body.light nav {background:#fff; color:#111;}
+    body.light nav ul li a {color:#111;}
+    body.light .card {background: var(--card-bg-light); color:#111;}
+    body.light footer {background:#ddd; color:#111;}
+
+    /* Navbar */
+    nav {
+      display:flex; justify-content:space-between; align-items:center;
+      padding:15px 50px; background:#111; color:#fff; position:sticky; top:0; z-index:999;
+    }
+    nav ul {display:flex; list-style:none;}
+    nav ul li {margin:0 15px;}
+    nav ul li a {color:inherit; text-decoration:none; font-weight:600; transition:0.3s;}
+    nav ul li a:hover {color:var(--primary);}
+
+    /* Toggle Button */
+    .toggle-btn {
+      background: var(--primary); color:#fff; border:none;
+      padding:8px 15px; border-radius:5px; cursor:pointer;
+      font-weight:600; transition:0.3s;
+    }
+    .toggle-btn:hover {background:var(--secondary);}
+
+    section {padding:80px 50px; text-align:center;}
+    h1, h2 {font-family:'Orbitron',sans-serif; margin-bottom:20px;}
+    p {max-width:900px; margin:0 auto 20px; line-height:1.6;}
+
+    /* Hero Section */
+    .hero {
+      height:90vh; display:flex; flex-direction:column;
+      justify-content:center; align-items:center;
+      background:linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)),
+      url('https://images.unsplash.com/photo-1526378722484-bd91ca387e72?auto=format&fit=crop&w=1350&q=80') no-repeat center/cover;
+      text-align:center; color:#fff;
+    }
+    .hero h1 {font-size:3rem; margin-bottom:20px;}
+    .hero p {font-size:1.2rem; margin-bottom:30px;}
+    .hero a {
+      padding:12px 25px; border-radius:6px; background:var(--primary);
+      color:#fff; text-decoration:none; font-weight:600; transition:0.3s;
+    }
+    .hero a:hover {background:var(--secondary);}
+
+    /* Cards */
+    .flex-container {display:flex; flex-wrap:wrap; justify-content:center; gap:20px; margin-top:30px;}
+    .card {
+      background: var(--card-bg-dark); padding:25px; border-radius:12px; width:250px;
+      transition:0.3s; text-align:center;
+    }
+    .card:hover {transform:translateY(-8px) scale(1.02);}
+    .card i {font-size:40px; color:var(--primary); margin-bottom:15px;}
+
+    /* Stats Section */
+    .stats {display:flex; justify-content:center; gap:40px; margin-top:40px;}
+    .stat-box {text-align:center;}
+    .stat-box h2 {font-size:2.5rem; color:var(--primary);}
+    .stat-box p {font-weight:600;}
+
+    /* Contact */
+    .contact-links a {
+      display:inline-block; margin:10px; padding:10px 20px;
+      border-radius:5px; background:var(--secondary); color:#fff; text-decoration:none;
+      transition:0.3s;
+    }
+    .contact-links a:hover {background:var(--primary);}
+
+    footer {text-align:center; padding:20px; background:#111; color:#fff;}
+    footer .social a {margin:0 10px; color:#fff; font-size:20px; transition:0.3s;}
+    footer .social a:hover {color:var(--primary);}
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <h2>Softcrayons</h2>
+    <ul>
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="https://softcrayons.com" target="_blank">Training</a></li>
+    </ul>
+    <button class="toggle-btn" onclick="toggleTheme()">Toggle Theme</button>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero" data-aos="fade-up">
+    <h1>Empowering Future with Technology</h1>
+    <p>We build secure, scalable & innovative IT solutions for enterprises.</p>
+    <a href="#about">Explore More</a>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" data-aos="fade-up">
+    <h1>About Softcrayons</h1>
+    <p>
+      Softcrayons Tech Solution is a product-based company specializing in Linux development, 
+      enterprise IT solutions, and full-stack development services. We focus on delivering
+      robust, secure, and scalable solutions tailored to modern IT infrastructure.
+    </p>
+    <h2>Our Packages</h2>
+    <div class="flex-container">
+      <div class="card" data-aos="zoom-in"><h3>Linux Tools</h3><p>Optimized command-line & GUI tools for enterprise use.</p></div>
+      <div class="card" data-aos="zoom-in"><h3>Server Security</h3><p>Advanced protection & monitoring for mission-critical systems.</p></div>
+      <div class="card" data-aos="zoom-in"><h3>Automation</h3><p>Custom Python/Script automation for DevOps workflows.</p></div>
+      <div class="card" data-aos="zoom-in"><h3>Cloud Integration</h3><p>Seamless cloud-native deployments & scaling.</p></div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats" data-aos="fade-up">
+      <div class="stat-box">
+        <h2>250+</h2>
+        <p>Projects Completed</p>
+      </div>
+      <div class="stat-box">
+        <h2>150+</h2>
+        <p>Happy Clients</p>
+      </div>
+      <div class="stat-box">
+        <h2>10+ Years</h2>
+        <p>Industry Experience</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" data-aos="fade-up">
+    <h1>Our High-Tech Services</h1>
+    <p>
+      We provide a wide range of cutting-edge IT services designed to empower businesses. 
+      From operating systems to AI-powered automation, our solutions are built for the future.
+    </p>
+    <div class="flex-container">
+      <div class="card" data-aos="flip-left">
+        <i class="fas fa-server"></i>
+        <h3>OS System Services</h3>
+        <p>Linux, Ubuntu, and Red Hat server management with virtualization, system hardening, and monitoring.</p>
+      </div>
+      <div class="card" data-aos="flip-left">
+        <i class="fab fa-python"></i>
+        <h3>Python Development</h3>
+        <p>AI, ML, Flask/Django web apps, and data-driven enterprise solutions.</p>
+      </div>
+      <div class="card" data-aos="flip-left">
+        <i class="fab fa-js-square"></i>
+        <h3>JavaScript Solutions</h3>
+        <p>Full-stack web apps with Node.js, React, Angular, and scalable microservices.</p>
+      </div>
+      <div class="card" data-aos="flip-left">
+        <i class="fas fa-cloud"></i>
+        <h3>Cloud & DevOps</h3>
+        <p>CI/CD pipelines, Kubernetes, Dockerization, and scalable cloud deployment.</p>
+      </div>
+      <div class="card" data-aos="flip-left">
+        <i class="fas fa-shield-alt"></i>
+        <h3>Cybersecurity</h3>
+        <p>Penetration testing, SIEM integration, and SOC monitoring.</p>
+      </div>
+      <div class="card" data-aos="flip-left">
+        <i class="fas fa-robot"></i>
+        <h3>AI & Automation</h3>
+        <p>Chatbots, predictive analytics, and robotic process automation.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section id="team" data-aos="fade-up">
+    <h1>Our Team</h1>
+    <div class="flex-container">
+      <div class="card" data-aos="zoom-in">
+        <i class="fas fa-code"></i>
+        <h3>Mohit Talan</h3>
+        <p>Web Developer</p>
+      </div>
+      <div class="card" data-aos="zoom-in">
+        <i class="fas fa-pencil-ruler"></i>
+        <h3>Nandini Rautela</h3>
+        <p>UI/UX Designer</p>
+      </div>
+      <div class="card" data-aos="zoom-in">
+        <i class="fas fa-tasks"></i>
+        <h3>Ankit Sisodiya</h3>
+        <p>Project Manager</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" data-aos="fade-up">
+    <h1>Contact Us</h1>
+    <p>Have queries? Connect with us through the following links:</p>
+    <div class="contact-links">
+      <a href="mailto:softcrayons.techsolution@gmail.com">Gmail</a>
+      <a href="mailto:info@softcrayons.com">Outlook</a>
+      <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+      <a href="https://softcrayons.com" target="_blank">Softcrayons Website</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Softcrayons Tech Solution | All Rights Reserved</p>
+    <div class="social">
+      <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
+      <a href="https://github.com" target="_blank"><i class="fab fa-github"></i></a>
+      <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+      <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000 });
+    function toggleTheme() { document.body.classList.toggle('light'); }
+  </script>
+</body>
+</html>
